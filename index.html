@@ -13,11 +13,11 @@ body{background:#080b12;color:#fff;font-family:Arial,Helvetica,sans-serif}
   width:100%;height:100vh;height:100svh;overflow:hidden;
   padding:8px 12px;display:grid;
   grid-template-columns:minmax(160px,1fr) 468px minmax(300px,1fr);
-  grid-template-rows:112px 90px minmax(300px,1fr);
+  grid-template-rows:132px 90px minmax(280px,1fr);
   grid-template-areas:"native native native" "wide wide wide" "left center right";
   align-items:center;justify-items:center;gap:8px 12px;
 }
-.native-slot{grid-area:native;width:100%;height:112px;max-height:112px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.native-slot{grid-area:native;width:100%;height:132px;max-height:132px;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .ad-728x90{grid-area:wide;width:728px;height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .ad-160x300{grid-area:left;width:160px;height:300px;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .center-stack{grid-area:center;width:468px;height:100%;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden}
@@ -33,16 +33,16 @@ body{background:#080b12;color:#fff;font-family:Arial,Helvetica,sans-serif}
  .logo{font-size:42px}
 }
 @media(max-width:900px){
- .page{grid-template-columns:120px minmax(260px,1fr) 225px;grid-template-rows:90px 72px minmax(230px,1fr);gap:5px}
- .native-slot{height:90px;max-height:90px}
+ .page{grid-template-columns:120px minmax(260px,1fr) 225px;grid-template-rows:106px 72px minmax(214px,1fr);gap:5px}
+ .native-slot{height:106px;max-height:106px}
  .ad-728x90{transform:scale(.78)}
  .ad-160x300{transform:scale(.75)}
  .ad-300x250{transform:scale(.75)}
  .center-stack{transform:scale(.78)}
 }
 @media(max-height:620px){
- .page{grid-template-rows:82px 72px minmax(220px,1fr);gap:4px;padding-top:4px;padding-bottom:4px}
- .native-slot{height:82px;max-height:82px}
+ .page{grid-template-rows:98px 72px minmax(204px,1fr);gap:4px;padding-top:4px;padding-bottom:4px}
+ .native-slot{height:98px;max-height:98px}
  .ad-728x90{transform:scale(.8)}
  .ad-160x300{transform:scale(.72)}
  .ad-300x250{transform:scale(.78)}
