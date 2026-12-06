@@ -1,184 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="USAMAXPRO">
-  <title>USAMAXPRO</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-    }
-    body {
-      background: #080b12;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .page {
-      width: 100%;
-      height: 100svh;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 8px;
-      overflow: hidden;
-    }
-    .native-slot {
-      width: 100%;
-      max-width: 100%;
-      min-height: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .brand {
-      flex: 1 1 auto;
-      min-height: 70px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .logo {
-      margin: 0;
-      font-size: clamp(34px, 8vw, 76px);
-      line-height: 1;
-      letter-spacing: .045em;
-      font-weight: 900;
-      white-space: nowrap;
-      color: #fff;
-      text-shadow: 0 0 22px rgba(44, 145, 255, .22);
-    }
-    .logo span { color: #3295ff; }
-    .ad-300x250, .ad-320x50, .ad-468x60, .ad-160x300, .ad-728x90 {
-      flex: 0 0 auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      max-width: 100%;
-      overflow: hidden;
-    }
-    .ad-300x250 { width: 300px; min-height: 250px; }
-    .ad-320x50 { width: 320px; min-height: 50px; }
-    .ad-468x60 { width: 468px; min-height: 60px; }
-    .ad-160x300 { width: 160px; min-height: 300px; }
-    .ad-728x90 { width: 728px; min-height: 90px; }
-    @media (max-height: 520px) {
-      .page { gap: 4px; padding: 4px; }
-      .brand { min-height: 42px; }
-      .logo { font-size: clamp(28px, 6vh, 48px); }
-      .ad-300x250 { transform: scale(.72); transform-origin: center; margin: -34px 0; }
-    }
-    @media (max-width: 740px) {
-      .ad-728x90 { transform: scale(.88); transform-origin: center; margin: -5px 0; }
-      .ad-468x60 { transform: scale(.88); transform-origin: center; margin: -3px 0; }
-    }
-    @media (max-width: 480px) {
-      .ad-728x90 { transform: scale(.58); margin: -18px 0; }
-      .ad-468x60 { transform: scale(.72); margin: -8px 0; }
-    }
-    @media (max-width: 340px) {
-      .ad-320x50 { transform: scale(.94); }
-      .ad-160x300 { transform: scale(.9); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>USAMAXPRO</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#080b12;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.page{
+  width:100%;height:100vh;height:100svh;overflow:hidden;
+  padding:8px 12px;display:grid;
+  grid-template-columns:minmax(160px,1fr) 468px minmax(300px,1fr);
+  grid-template-rows:112px 90px minmax(300px,1fr);
+  grid-template-areas:"native native native" "wide wide wide" "left center right";
+  align-items:center;justify-items:center;gap:8px 12px;
+}
+.native-slot{grid-area:native;width:100%;height:112px;max-height:112px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ad-728x90{grid-area:wide;width:728px;height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ad-160x300{grid-area:left;width:160px;height:300px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.center-stack{grid-area:center;width:468px;height:100%;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden}
+.brand{width:100%;min-height:74px;display:flex;justify-content:center;align-items:center}
+.logo{margin:0;color:#fff;font-size:clamp(38px,4.5vw,66px);line-height:1;letter-spacing:.045em;font-weight:900;white-space:nowrap;text-shadow:0 0 22px rgba(44,145,255,.22)}
+.logo span{color:#3295ff}
+.ad-320x50,.ad-468x60,.ad-300x250{flex:0 0 auto;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ad-320x50{width:320px;height:50px}
+.ad-468x60{width:468px;height:60px}
+.ad-300x250{grid-area:right;width:300px;height:250px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+@media(max-width:1050px){
+ .page{grid-template-columns:160px minmax(320px,468px) 300px;column-gap:6px;padding-left:4px;padding-right:4px}
+ .logo{font-size:42px}
+}
+@media(max-width:900px){
+ .page{grid-template-columns:120px minmax(260px,1fr) 225px;grid-template-rows:90px 72px minmax(230px,1fr);gap:5px}
+ .native-slot{height:90px;max-height:90px}
+ .ad-728x90{transform:scale(.78)}
+ .ad-160x300{transform:scale(.75)}
+ .ad-300x250{transform:scale(.75)}
+ .center-stack{transform:scale(.78)}
+}
+@media(max-height:620px){
+ .page{grid-template-rows:82px 72px minmax(220px,1fr);gap:4px;padding-top:4px;padding-bottom:4px}
+ .native-slot{height:82px;max-height:82px}
+ .ad-728x90{transform:scale(.8)}
+ .ad-160x300{transform:scale(.72)}
+ .ad-300x250{transform:scale(.78)}
+ .center-stack{transform:scale(.82)}
+}
+</style>
 </head>
 <body>
-  <main class="page">
-    <!-- Native ad -->
-    <section class="native-slot" aria-label="Advertisement">
-      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f9296ccac64756cfd0f3f7eaef553854"></script>
-      <div id="container-f9296ccac64756cfd0f3f7eaef553854"></div>
-    </section>
+<main class="page">
+  <!-- Native bar: reserved top row -->
+  <section class="native-slot" aria-label="Native advertisement">
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f9296ccac64756cfd0f3f7eaef553854"></script>
+    <div id="container-f9296ccac64756cfd0f3f7eaef553854"></div>
+  </section>
 
-    <!-- USAMAXPRO wordmark -->
-    <section class="brand" aria-label="USAMAXPRO">
+  <!-- 728x90 banner: full-width row -->
+  <section class="ad-728x90" aria-label="728x90 advertisement">
+    <script>
+      atOptions={'key':'e199ced9302ee0142a5283ac32909e48','format':'iframe','height':90,'width':728,'params':{}};
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/e199ced9302ee0142a5283ac32909e48"></script>
+  </section>
+
+  <!-- 160x300 banner: left column -->
+  <section class="ad-160x300" aria-label="160x300 advertisement">
+    <script>
+      atOptions={'key':'b2977c618fbc1fbf0d6bbee93932ac50','format':'iframe','height':300,'width':160,'params':{}};
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/b2977c618fbc1fbf0d6bbee93932ac50"></script>
+  </section>
+
+  <!-- Logo and two horizontal banners: center column -->
+  <section class="center-stack">
+    <div class="brand" aria-label="USAMAXPRO logo">
       <h1 class="logo">USA<span>MAX</span>PRO</h1>
-    </section>
+    </div>
 
-    <!-- Banner ad: supplied script is configured as 300x250 -->
-    <section class="ad-300x250" aria-label="Advertisement">
+    <!-- 320x50 banner -->
+    <section class="ad-320x50" aria-label="320x50 advertisement">
       <script>
-        atOptions = {
-          'key' : '2d3fabd33fb5bd85d55ce4a2a266804c',
-          'format' : 'iframe',
-          'height' : 250,
-          'width' : 300,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/2d3fabd33fb5bd85d55ce4a2a266804c"></script>
-    </section>
-
-    <!-- Banner ad: 320x50 -->
-    <section class="ad-320x50" aria-label="Advertisement">
-      <script>
-        atOptions = {
-          'key' : '863bf5cd593dca1ca25d172c350f94aa',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
+        atOptions={'key':'863bf5cd593dca1ca25d172c350f94aa','format':'iframe','height':50,'width':320,'params':{}};
       </script>
       <script data-cfasync="false" src="https://bicea.org/22/863bf5cd593dca1ca25d172c350f94aa"></script>
     </section>
 
-    <!-- Banner ad: 468x60 -->
-    <section class="ad-468x60" aria-label="Advertisement">
+    <!-- 468x60 banner -->
+    <section class="ad-468x60" aria-label="468x60 advertisement">
       <script>
-        atOptions = {
-          'key' : 'c627773eacbcbdc813ae43f50fbd139c',
-          'format' : 'iframe',
-          'height' : 60,
-          'width' : 468,
-          'params' : {}
-        };
+        atOptions={'key':'c627773eacbcbdc813ae43f50fbd139c','format':'iframe','height':60,'width':468,'params':{}};
       </script>
       <script data-cfasync="false" src="https://bicea.org/22/c627773eacbcbdc813ae43f50fbd139c"></script>
     </section>
+  </section>
 
-    <!-- Banner ad: 160x300 -->
-    <section class="ad-160x300" aria-label="Advertisement">
-      <script>
-        atOptions = {
-          'key' : 'b2977c618fbc1fbf0d6bbee93932ac50',
-          'format' : 'iframe',
-          'height' : 300,
-          'width' : 160,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/b2977c618fbc1fbf0d6bbee93932ac50"></script>
-    </section>
+  <!-- 300x250 banner: right column -->
+  <section class="ad-300x250" aria-label="300x250 advertisement">
+    <script>
+      atOptions={'key':'2d3fabd33fb5bd85d55ce4a2a266804c','format':'iframe','height':250,'width':300,'params':{}};
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/2d3fabd33fb5bd85d55ce4a2a266804c"></script>
+  </section>
+</main>
 
-    <!-- Banner ad: 728x90 -->
-    <section class="ad-728x90" aria-label="Advertisement">
-      <script>
-        atOptions = {
-          'key' : 'e199ced9302ee0142a5283ac32909e48',
-          'format' : 'iframe',
-          'height' : 90,
-          'width' : 728,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/e199ced9302ee0142a5283ac32909e48"></script>
-    </section>
-  </main>
-
-  <!-- Popunder ad -->
-  <script data-cfasync="false" src="https://afders.org/1/1b71d0fc89f39fe2d993fe93655fc343"></script>
-
-  <!-- Social bar ad -->
-  <script data-cfasync="false" src="https://bicea.org/14/6a4b2aa7789ac0f4f251a3036489e7f5"></script>
+<!-- Popunder -->
+<script data-cfasync="false" src="https://afders.org/1/1b71d0fc89f39fe2d993fe93655fc343"></script>
+<!-- Social bar -->
+<script data-cfasync="false" src="https://bicea.org/14/6a4b2aa7789ac0f4f251a3036489e7f5"></script>
 </body>
 </html>
