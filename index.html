@@ -58,7 +58,7 @@
       text-shadow: 0 0 22px rgba(44, 145, 255, .22);
     }
     .logo span { color: #3295ff; }
-    .ad-300x250, .ad-320x50 {
+    .ad-300x250, .ad-320x50, .ad-468x60, .ad-160x300, .ad-728x90 {
       flex: 0 0 auto;
       display: flex;
       justify-content: center;
@@ -68,14 +68,26 @@
     }
     .ad-300x250 { width: 300px; min-height: 250px; }
     .ad-320x50 { width: 320px; min-height: 50px; }
+    .ad-468x60 { width: 468px; min-height: 60px; }
+    .ad-160x300 { width: 160px; min-height: 300px; }
+    .ad-728x90 { width: 728px; min-height: 90px; }
     @media (max-height: 520px) {
       .page { gap: 4px; padding: 4px; }
       .brand { min-height: 42px; }
       .logo { font-size: clamp(28px, 6vh, 48px); }
       .ad-300x250 { transform: scale(.72); transform-origin: center; margin: -34px 0; }
     }
+    @media (max-width: 740px) {
+      .ad-728x90 { transform: scale(.88); transform-origin: center; margin: -5px 0; }
+      .ad-468x60 { transform: scale(.88); transform-origin: center; margin: -3px 0; }
+    }
+    @media (max-width: 480px) {
+      .ad-728x90 { transform: scale(.58); margin: -18px 0; }
+      .ad-468x60 { transform: scale(.72); margin: -8px 0; }
+    }
     @media (max-width: 340px) {
       .ad-320x50 { transform: scale(.94); }
+      .ad-160x300 { transform: scale(.9); }
     }
   </style>
 </head>
@@ -118,6 +130,48 @@
         };
       </script>
       <script data-cfasync="false" src="https://bicea.org/22/863bf5cd593dca1ca25d172c350f94aa"></script>
+    </section>
+
+    <!-- Banner ad: 468x60 -->
+    <section class="ad-468x60" aria-label="Advertisement">
+      <script>
+        atOptions = {
+          'key' : 'c627773eacbcbdc813ae43f50fbd139c',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/c627773eacbcbdc813ae43f50fbd139c"></script>
+    </section>
+
+    <!-- Banner ad: 160x300 -->
+    <section class="ad-160x300" aria-label="Advertisement">
+      <script>
+        atOptions = {
+          'key' : 'b2977c618fbc1fbf0d6bbee93932ac50',
+          'format' : 'iframe',
+          'height' : 300,
+          'width' : 160,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/b2977c618fbc1fbf0d6bbee93932ac50"></script>
+    </section>
+
+    <!-- Banner ad: 728x90 -->
+    <section class="ad-728x90" aria-label="Advertisement">
+      <script>
+        atOptions = {
+          'key' : 'e199ced9302ee0142a5283ac32909e48',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/e199ced9302ee0142a5283ac32909e48"></script>
     </section>
   </main>
 
