@@ -9,38 +9,58 @@
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{background:#080b12;color:#fff;font-family:Arial,Helvetica,sans-serif}
-.page{width:100%;height:100vh;height:100svh;overflow:hidden;padding:8px 10px;display:grid;grid-template-columns:160px minmax(250px,1fr) 300px;grid-template-rows:minmax(90px,1fr) 90px minmax(300px,2fr);grid-template-areas:"native native native" "wide wide wide" "left center right";align-items:center;justify-items:center;gap:8px 12px}
-.native-slot{grid-area:native;width:100%;height:100%;min-height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-.ad-728{grid-area:wide;width:728px;height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-.ad-160{grid-area:left;width:160px;height:300px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-.ad-300{grid-area:right;width:300px;height:250px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-.center{grid-area:center;width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
-.logo{margin:0;color:#fff;font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:.04em;font-weight:900;white-space:nowrap;text-shadow:0 0 22px rgba(44,145,255,.22)}
+.page{
+  width:100%;height:100vh;height:100svh;overflow:hidden;
+  padding:12px;display:grid;
+  grid-template-columns:minmax(140px,190px) minmax(0,1fr);
+  grid-template-rows:auto minmax(110px,1fr) auto;
+  grid-template-areas:"logo logo" "native native" "side wide";
+  align-items:center;justify-items:center;gap:12px 18px;
+}
+.brand{grid-area:logo;width:100%;display:flex;justify-content:center;align-items:center;min-height:56px}
+.logo{margin:0;color:#fff;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:.04em;font-weight:900;white-space:nowrap;text-shadow:0 0 22px rgba(44,145,255,.22)}
 .logo span{color:#3295ff}
-@media(max-width:800px){.page{grid-template-columns:120px minmax(160px,1fr) 225px;grid-template-rows:minmax(80px,1fr) 72px minmax(220px,2fr);gap:5px;padding:5px}.native-slot{min-height:80px}.ad-728{transform:scale(.78)}.ad-160{transform:scale(.75)}.ad-300{transform:scale(.75)}.logo{font-size:clamp(25px,4vw,40px)}}
-@media(max-height:560px){.page{grid-template-rows:minmax(65px,1fr) 72px minmax(200px,2fr);gap:4px;padding:4px}.native-slot{min-height:65px}.ad-728{transform:scale(.78)}.ad-160{transform:scale(.68)}.ad-300{transform:scale(.72)}}
+.native-slot{grid-area:native;width:100%;height:100%;min-height:110px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ad-160{grid-area:side;width:160px;height:300px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ad-728{grid-area:wide;width:728px;height:90px;max-width:100%;display:flex;justify-content:center;align-items:center;overflow:hidden}
+@media(max-width:700px){
+  .page{padding:8px;grid-template-columns: minmax(0,1fr);grid-template-rows:auto minmax(100px,1fr) auto auto;grid-template-areas:"logo" "native" "wide" "side";gap:8px}
+  .ad-728{transform:scale(min(1, calc((100vw - 16px)/728)));transform-origin:center}
+  .ad-160{transform:scale(.82);transform-origin:center}
+  .native-slot{min-height:100px}
+}
+@media(max-height:520px){
+  .page{padding:5px;gap:5px;grid-template-rows:auto minmax(80px,1fr) auto}
+  .brand{min-height:38px}
+  .logo{font-size:clamp(26px,4vw,42px)}
+  .ad-160{transform:scale(.65);transform-origin:center}
+  .ad-728{transform:scale(.72);transform-origin:center}
+  .native-slot{min-height:80px}
+}
 </style>
 </head>
 <body>
 <main class="page">
-<section class="native-slot" aria-label="Native advertisement">
-<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f9296ccac64756cfd0f3f7eaef553854"></script>
-<div id="container-f9296ccac64756cfd0f3f7eaef553854"></div>
-</section>
-<section class="ad-728" aria-label="728x90 advertisement">
-<script>atOptions={'key':'e199ced9302ee0142a5283ac32909e48','format':'iframe','height':90,'width':728,'params':{}};</script>
-<script data-cfasync="false" src="https://bicea.org/22/e199ced9302ee0142a5283ac32909e48"></script>
-</section>
-<section class="ad-160" aria-label="160x300 advertisement">
-<script>atOptions={'key':'b2977c618fbc1fbf0d6bbee93932ac50','format':'iframe','height':300,'width':160,'params':{}};</script>
-<script data-cfasync="false" src="https://bicea.org/22/b2977c618fbc1fbf0d6bbee93932ac50"></script>
-</section>
-<section class="center" aria-label="USAMAXPRO logo"><h1 class="logo">USA<span>MAX</span>PRO</h1></section>
-<section class="ad-300" aria-label="300x250 advertisement">
-<script>atOptions={'key':'2d3fabd33fb5bd85d55ce4a2a266804c','format':'iframe','height':250,'width':300,'params':{}};</script>
-<script data-cfasync="false" src="https://bicea.org/22/2d3fabd33fb5bd85d55ce4a2a266804c"></script>
-</section>
+  <header class="brand" aria-label="USAMAXPRO website logo">
+    <h1 class="logo">USA<span>MAX</span>PRO</h1>
+  </header>
+
+  <section class="native-slot" aria-label="Native advertisement">
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f9296ccac64756cfd0f3f7eaef553854"></script>
+    <div id="container-f9296ccac64756cfd0f3f7eaef553854"></div>
+  </section>
+
+  <section class="ad-160" aria-label="160x300 advertisement">
+    <script>atOptions={'key':'b2977c618fbc1fbf0d6bbee93932ac50','format':'iframe','height':300,'width':160,'params':{}};</script>
+    <script data-cfasync="false" src="https://bicea.org/22/b2977c618fbc1fbf0d6bbee93932ac50"></script>
+  </section>
+
+  <section class="ad-728" aria-label="728x90 advertisement">
+    <script>atOptions={'key':'e199ced9302ee0142a5283ac32909e48','format':'iframe','height':90,'width':728,'params':{}};</script>
+    <script data-cfasync="false" src="https://bicea.org/22/e199ced9302ee0142a5283ac32909e48"></script>
+  </section>
 </main>
+
 <script data-cfasync="false" src="https://afders.org/1/1b71d0fc89f39fe2d993fe93655fc343"></script>
 <script data-cfasync="false" src="https://bicea.org/14/6a4b2aa7789ac0f4f251a3036489e7f5"></script>
 </body>
