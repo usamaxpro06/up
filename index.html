@@ -49,15 +49,31 @@ html,body{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif;backg
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   align-items:start;gap:2.8%;padding:7.5% 2.5% 0
 }
-.native-section{
-  aspect-ratio:1/1;min-width:0;overflow:hidden;border:0;border-radius:9px;
-  background:rgba(255,255,255,.82);
-  box-shadow:0 3px 14px rgba(0,0,0,.16)
+
+/* FIXED ADSTERRA NATIVE BANNER */
+.native-banner {
+    grid-column: 2;
+    grid-row: 2;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 2.5%;
+    align-self: center;
+    overflow: visible;
 }
-.native-banner>.native-ad-code{grid-column:1/-1;min-width:0}
-@media(max-width:600px){
-  .image-slot,.native-section{border-radius:5px}
-  .native-banner{gap:2%}
+
+#container-f9296ccac64756cfd0f3f7eaef553854 {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+}
+
+@media(max-width:600px) {
+    .image-slot {
+        border-radius: 5px;
+    }
 }
 </style>
 </head>
